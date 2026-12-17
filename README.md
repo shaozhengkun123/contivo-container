@@ -121,3 +121,7 @@ curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.sha
 ```
 
 注意：登记成功后 registry 会公开 `server.json` 里的这些信息——名字、标题、描述、版本、文档地址（`/API.md`）、MCP 端点 URL，以及"需要 `Authorization: Bearer` 头"；不包含任何 key、管理口令或私有数据。
+
+## License
+
+MIT © 2026 shaozhengkun123 — 见 [`LICENSE`](LICENSE)。
