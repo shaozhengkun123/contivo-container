@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "agent-container",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  // 自定义域名：与 contivo 同一做法（routes + custom_domain，wrangler 部署时自动挂 DNS 与证书）
+  // workers.dev 地址保留可用，不删
+  "routes": [
+    { "pattern": "contivo-container.supersubject.ai", "custom_domain": true },
+    { "pattern": "agent-container.supersubject.ai", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  // 把 API.md 当文本模块打进 Worker，通过 GET /API.md 对外提供（单一来源，不复制文档内容）
+  "rules": [
+    { "type": "Text", "globs": ["**/API.md", "**/server.json"], "fallthrough": true }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "agent-container",
+      "database_id": "897f3dfb-902c-47cc-96d3-b371a8f7c2af",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

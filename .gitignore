@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+.prod.vars
+.submit-tokens.txt
+*.log
+SUBMISSION.md
+.verify*
